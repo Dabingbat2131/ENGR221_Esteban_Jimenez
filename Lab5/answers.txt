@@ -1,0 +1,27 @@
+Esteban Jimenez Sierra
+ENGR 221
+Homework 5
+
+Part 1
+
+1.1.a
+They both set up the turtle with init_turtle(), then loop 3 times. Each time they draw one side with the curve method and turn the turtle left 120 degrees. 3 sides with 120 degree turns makes the triangle, and each side is a Koch curve so it ends up as the full snowflake. Then it clears the screen.
+
+1.1.b
+Each initial call draws 1 side of the snowflake. That's why they get called 3 times.
+
+1.1.c
+It starts a timer with time.perf_counter() right before running the function (through memory_usage), then checks perf_counter() again right after it finishes. Total time is end minus start.
+
+Part 4
+
+4.1.a
+Depth 3, length 500:
+Recursive memory usage: 46.890625 MB
+Non-recursive memory usage: 32.32421875 MB
+
+Recursive time taken: 19.41481 s
+Non-recursive time taken: 18.44245 s
+
+4.1.b
+The recursive one used more memory and a little more time. Every time it calls itself it puts a new frame on the call stack, and each frame holds its own length, depth, and where it left off in the function. Those frames pile up until the calls finish. The stack method just keeps a list of small tuples (the commands) inside one loop, so there's no extra function call overhead. Part of the recursive memory is probably also from it running first, since the turtle window gets opened for the first time during that run. The times are close because most of the time is the turtle actually drawing, and both methods draw the same number of lines (3 * 4^3 = 192).
