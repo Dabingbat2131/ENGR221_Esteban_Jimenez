@@ -77,12 +77,17 @@ class KochSnowflake:
             smaller curves), "left", and "right" (turn the turtle).
             Commands get pushed in reverse so they pop in the right order. """
         
+        # The stack starts with one job: draw the full side
         commands = [("add_curve", self.init_length, self.init_depth)]
 
+        # Keep going until there are no commands left
         while commands:
+            # Take the top command off (last in, first out)
             command = commands.pop()
 
+            # Curve command: either draw it or break it down
             if command[0] == "add_curve":
+                # Unpack the length and depth from the tuple
                 _, length, depth = command
 
                 if depth < 0:
@@ -93,7 +98,9 @@ class KochSnowflake:
                     self.t.forward(length)
 
                 # Break the curve into 4 smaller ones with turns between.
-                # Pushed backwards since the stack is last in first out.
+                # Pushed backwards since the stack is last in first out,
+                # so they pop as: curve, right 60, curve, left 120,
+                # curve, right 60, curve
                 else:
                     new_length = length / 3
                     commands.append(("add_curve", new_length, depth - 1))
@@ -104,6 +111,7 @@ class KochSnowflake:
                     commands.append(("right", 60))
                     commands.append(("add_curve", new_length, depth - 1))
 
+            # Turn commands: just turn the turtle by the saved angle
             elif command[0] == "left":
                 self.t.left(command[1])
 
@@ -178,5 +186,5 @@ class KochSnowflake:
 
 
 if __name__ == "__main__":
-    s = KochSnowflake(500, 3)
+    s = KochSnowflake(500, 6)
     s.compare_snowflake()
