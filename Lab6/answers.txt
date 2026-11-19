@@ -1,0 +1,45 @@
+Esteban Jimenez Sierra
+ENGR 221
+Homework 6
+
+Part 2
+
+2.1.a
+NodeType has 3 values: SCHOOL ("School"), PROGAM ("Program"), and FACULTY ("Faculty"). They say what level of the tree a node is. SCHOOL is the root (School of Engineering), PROGAM is a program like Computer or Civil, and FACULTY is a professor.
+
+2.1.b
+A node is a leaf if it has no children, so if its children list is empty (len(self.children) == 0).
+
+2.1.c
+Height is how many steps (edges) it is from the node down to the farthest leaf under it. A leaf has height 0.
+
+2.1.d
+Depth is how many steps (edges) the node is down from the root. The root has depth 0.
+
+2.1.e
+Start at the root and check if its name matches. If not, go into each child and do the same thing with recursion. If a match is found return that node, and if you go through the whole tree without finding it return None. This is a depth first search, same order as preorder.
+
+Part 3
+
+3.1.a
+faculty_dict is a dictionary. The keys are the professors' last names (strings) and the values are Professor objects. To get a prof's info you use their last name as the key, like faculty_dict["Kubota"].
+
+3.1.b
+program_structure is a TreeNode. It's the root of the tree (School of Engineering) and the rest of the tree hangs off of it.
+
+3.1.c
+df holds the whole Excel file (faculty_list.xlsx) as a table. Each row is a professor and the columns are FirstName, LastName, Program, Rank, and Office. The lambda function takes each row (x) and calls add_prof(x, faculty_dict) on it, so every professor gets added to the dictionary. axis=1 makes it go row by row.
+
+Part 4
+
+4.1.a
+self.faculty is a dictionary. It's the same faculty_dict from engr_faculty.py, so it stores last name keys and Professor object values.
+
+4.1.b
+self.root is a TreeNode (the School of Engineering node). We can get to the rest of the tree because every node has a children list, so from the root you go to its children, then their children, and so on.
+
+4.1.c
+Pre-order. draw_tree() draws the current node first, then loops through its children and calls draw_tree() on each one.
+
+4.1.d
+In run(), user_text starts as ''. Every key pressed gets added to user_text with event.unicode, and backspace takes off the last character. Each loop, draw_input_box() gets user_text so it shows in the box. When Return is pressed, it redraws the screen and calls self.show_info(user_text.strip().capitalize()), so user_text gets passed to show_info(). Then user_text gets reset to ''. In show_info() it uses that text to look up the prof in self.faculty and prints their info, or "No record for ..." if they're not found.
